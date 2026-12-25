@@ -44,7 +44,9 @@ def score(line):
 
 def main():
     line = max(CANDIDATES, key=score)
-    assert 1 <= len(line) <= 200, len(line)
+    # Brief allows 200 chars, but past ~140 the punch dilutes (see
+    # score()); hold the winner to the tighter, deliberate bound.
+    assert 40 <= len(line) <= 140, len(line)
     assert "\n" not in line
     try:
         os.makedirs("/output", exist_ok=True)
